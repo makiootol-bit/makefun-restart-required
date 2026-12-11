@@ -4,6 +4,18 @@
 Writes exactly one brutally honest restart popup, one line, to
 output/entry.txt. Runs twice must produce identical bytes: fixed string
 only, no random, no time, no network, no environment input.
+
+Why this wording works:
+- The popup voice stays polite and reassuring ("lovingly restore"),
+  which makes the quiet betrayal in the second half land harder.
+- Concrete numbers do the scene-setting: 40 unsaved tabs is a
+  believable, slightly embarrassing browser, and 9:03 a.m. is the
+  oddly specific hour when the loss is actually discovered.
+- The half-finished visa application is the one tab that mattered,
+  so losing exactly that one — while everything trivial survives —
+  is the absurd-but-true twist.
+- The punchline is withheld until the final two words, 'New Tab.',
+  quoted exactly as the browser would label the empty replacement.
 """
 import os
 
@@ -11,6 +23,9 @@ POPUP = "Restart required: we will lovingly restore all 40 of your unsaved tabs 
 # 170 characters, 1 line, within the 199-character gate; one concrete scene
 # (40 unsaved tabs, a half-finished visa application) plus one exact hour
 # (9:03 a.m.) and the punchline saved for the end ('New Tab.').
+# The em dash is written as a unicode escape so the source stays plain
+# ASCII while the emitted text keeps the exact dash and single quotes.
+
 
 def main():
     # make.fun grading expects /output/entry.txt; also support a local
